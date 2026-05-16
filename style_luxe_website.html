@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Luxé Bags Boutique - Where Luxury Meets Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+--primary: #8B4513;
+--primary-dark: #6B3410;
+--secondary: #D4AF37;
+--accent: #FF6B9D;
+--accent2: #FF8E53;
+--accent3: #FFD93D;
+--bg: #FFF8F0;
+--bg-light: #FFFAF5;
+--text: #2D2D2D;
+--text-light: #666;
+--white: #FFFFFF;
+--gradient: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 50%, #FFD93D 100%);
+--gradient-header: linear-gradient(90deg, #8B4513 0%, #D4AF37 50%, #FF6B9D 100%);
+--gradient-dark: linear-gradient(135deg, #2D1B0E 0%, #4A2C1A 100%);
+--shadow: 0 10px 40px rgba(139, 69, 19, 0.15);
+--shadow-hover: 0 20px 60px rgba(139, 69, 19, 0.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Poppins', sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideDown { from { transform: translateY(-60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideLeft { from { transform: translateX(-60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideRight { from { transform: translateX(60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+@keyframes glow { 0% { box-shadow: 0 0 5px rgba(255,107,157,0.5); } 50% { box-shadow: 0 0 20px rgba(255,107,157,0.8), 0 0 40px rgba(255,142,83,0.4); } 100% { box-shadow: 0 0 5px rgba(255,107,157,0.5); } }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+
+.animate-fade { animation: fadeIn 0.8s ease forwards; }
+.animate-slide-up { animation: slideUp 0.8s ease forwards; }
+.animate-slide-down { animation: slideDown 0.8s ease forwards; }
+.animate-scale { animation: scaleIn 0.6s ease forwards; }
+.animate-bounce { animation: bounce 2s infinite; }
+.animate-pulse { animation: pulse 3s infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-glow { animation: glow 2s infinite; }
+
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* COOKIE BANNER */
+#cookieBanner {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+background: var(--gradient-dark);
+color: var(--white);
+padding: 20px 30px;
+z-index: 9998;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 30px;
+flex-wrap: wrap;
+box-shadow: 0 -5px 30px rgba(0,0,0,0.3);
+animation: slideUp 0.5s ease;
+}
+#cookieBanner.hidden { display: none; }
+#cookieBanner p { font-size: 0.95rem; max-width: 600px; }
+#cookieBanner p a { color: var(--accent3); text-decoration: underline; }
+.cookie-buttons { display: flex; gap: 15px; }
+.cookie-btn {
+padding: 12px 30px;
+border-radius: 25px;
+border: none;
+cursor: pointer;
+font-family: 'Poppins', sans-serif;
+font-weight: 600;
+transition: all 0.3s;
+}
+.cookie-accept { background: var(--gradient); color: var(--white); }
+.cookie-accept:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(255,107,157,0.4); }
+.cookie-decline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+.cookie-decline:hover { background: var(--white); color: var(--primary-dark); }
+
+/* LOGIN OVERLAY */
+#loginOverlay {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: var(--gradient);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 10000;
+transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loginOverlay.hidden {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+.login-container {
+background: var(--white);
+padding: 50px;
+border-radius: 30px;
+box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+max-width: 450px;
+width: 90%;
+text-align: center;
+animation: scaleIn 0.6s ease;
+}
+.login-logo {
+width: 120px; height: 120px;
+margin: 0 auto 20px;
+border-radius: 50%;
+object-fit: cover;
+border: 4px solid var(--secondary);
+box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+animation: float 3s ease-in-out infinite;
+}
+.login-container h2 {
+font-family: 'Playfair Display', serif;
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 5px;
+}
+.login-container p { color: var(--text-light); margin-bottom: 30px; }
+
+/* FORM STYLES */
+.form-group {
+margin-bottom: 20px;
+text-align: left;
+}
+.form-group label {
+display: block;
+margin-bottom: 8px;
+font-weight: 500;
+color: var(--primary);
+}
+.form-group input, .form-group select, .form-group textarea {
+width: 100%;
+padding: 14px 18px;
+border: 2px solid #E8D5C4;
+border-radius: 12px;
+font-size: 1rem;
+transition: all 0.3s ease;
+font-family: 'Poppins', sans-serif;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.15);
+transform: translateY(-2px);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* BUTTONS */
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 14px 40px;
+border: none;
+border-radius: 50px;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+font-family: 'Poppins', sans-serif;
+text-decoration: none;
+position: relative;
+overflow: hidden;
+}
+.btn::before {
+content: '';
+position: absolute;
+top: 0; left: -100%;
+width: 100%; height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+transition: left 0.5s;
+}
+.btn:hover::before { left: 100%; }
+.btn-primary {
+background: var(--gradient);
+color: var(--white);
+box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+}
+.btn-primary:hover {
+transform: translateY(-3px) scale(1.02);
+box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+}
+.btn-secondary {
+background: transparent;
+color: var(--primary);
+border: 2px solid var(--primary);
+}
+.btn-secondary:hover {
+background: var(--primary);
+color: var(--white);
+transform: translateY(-3px);
+}
+.btn-success {
+background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+color: var(--white);
+box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+}
+.btn-success:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 35px rgba(40, 167, 69, 0.5);
+}
+.btn-danger {
+background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+color: var(--white);
+}
+.btn-danger:hover { transform: translateY(-3px); }
+
+.login-options {
+margin-top: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.9rem;
+}
+.login-options a { color: var(--accent); text-decoration: none; }
+.login-options a:hover { text-decoration: underline; }
+.remember-me { display: flex; align-items: center; gap: 8px; }
+.remember-me input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* HEADER */
+header {
+background: var(--gradient-header);
+padding: 0;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.header-top {
+background: rgba(0,0,0,0.15);
+padding: 8px 0;
+}
+.header-top-content {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+color: var(--white);
+font-size: 0.85rem;
+}
+.header-top a { color: var(--white); text-decoration: none; margin-left: 20px; transition: color 0.3s; }
+.header-top a:hover { color: var(--secondary); }
+.header-main {
+max-width: 1400px;
+margin: 0 auto;
+padding: 15px 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo-section { display: flex; align-items: center; gap: 15px; }
+.logo-section img {
+width: 70px; height: 70px;
+border-radius: 50%;
+border: 3px solid var(--secondary);
+object-fit: cover;
+background: var(--white);
+transition: transform 0.3s;
+}
+.logo-section img:hover { transform: scale(1.1) rotate(5deg); }
+.logo-text h1 {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+color: var(--white);
+line-height: 1.2;
+}
+.logo-text span { font-size: 0.85rem; color: var(--secondary); font-weight: 300; }
+nav ul { display: flex; list-style: none; gap: 5px; }
+nav ul li a {
+color: var(--white);
+text-decoration: none;
+padding: 10px 20px;
+border-radius: 25px;
+transition: all 0.3s ease;
+font-weight: 500;
+font-size: 0.95rem;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+nav ul li a:hover, nav ul li a.active {
+background: rgba(255,255,255,0.2);
+transform: translateY(-2px);
+}
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.search-box { position: relative; }
+.search-box input {
+padding: 10px 40px 10px 18px;
+border: 2px solid rgba(255,255,255,0.3);
+border-radius: 25px;
+background: rgba(255,255,255,0.15);
+color: var(--white);
+width: 220px;
+font-family: 'Poppins', sans-serif;
+transition: all 0.3s;
+}
+.search-box input::placeholder { color: rgba(255,255,255,0.7); }
+.search-box input:focus {
+outline: none;
+background: rgba(255,255,255,0.25);
+border-color: var(--secondary);
+width: 280px;
+}
+.search-box i {
+position: absolute;
+right: 15px; top: 50%;
+transform: translateY(-50%);
+color: var(--white);
+cursor: pointer;
+transition: transform 0.3s;
+}
+.search-box i:hover { transform: translateY(-50%) scale(1.2); }
+.social-icons-header { display: flex; gap: 12px; }
+.social-icons-header a {
+color: var(--white);
+font-size: 1.2rem;
+transition: all 0.3s;
+width: 36px; height: 36px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+background: rgba(255,255,255,0.15);
+}
+.social-icons-header a:hover {
+background: var(--secondary);
+transform: translateY(-3px) rotate(10deg) scale(1.1);
+}
+
+/* SEARCH RESULTS OVERLAY */
+#searchOverlay {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.7);
+z-index: 9999;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+#searchOverlay.active { display: flex; }
+.search-results-container {
+background: var(--white);
+border-radius: 30px;
+padding: 40px;
+max-width: 900px;
+width: 100%;
+max-height: 80vh;
+overflow-y: auto;
+animation: scaleIn 0.4s ease;
+position: relative;
+}
+.search-close {
+position: absolute;
+top: 20px; right: 25px;
+font-size: 1.5rem;
+color: var(--text-light);
+cursor: pointer;
+transition: all 0.3s;
+}
+.search-close:hover { color: var(--accent); transform: rotate(90deg); }
+.search-results-container h2 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+margin-bottom: 25px;
+}
+.search-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+}
+.search-card {
+background: var(--bg-light);
+border-radius: 15px;
+padding: 20px;
+cursor: pointer;
+transition: all 0.3s;
+border: 2px solid transparent;
+}
+.search-card:hover {
+border-color: var(--accent);
+transform: translateY(-5px);
+box-shadow: var(--shadow);
+}
+.search-card img {
+width: 100%; height: 180px;
+object-fit: cover;
+border-radius: 10px;
+margin-bottom: 15px;
+}
+.search-card h4 { color: var(--primary); margin-bottom: 5px; }
+.search-card .price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+/* MAIN CONTENT */
+main {
+max-width: 1400px;
+margin: 0 auto;
+padding: 40px 30px;
+min-height: 70vh;
+}
+.page {
+display: none;
+animation: fadeIn 0.5s ease;
+}
+.page.active { display: block; }
+
+/* HOME PAGE */
+.hero {
+background: var(--gradient);
+border-radius: 30px;
+padding: 80px 60px;
+margin-bottom: 60px;
+position: relative;
+overflow: hidden;
+color: var(--white);
+}
+.hero::before {
+content: '';
+position: absolute;
+top: -50%; right: -20%;
+width: 600px; height: 600px;
+background: rgba(255,255,255,0.1);
+border-radius: 50%;
+animation: float 6s ease-in-out infinite;
+}
+.hero::after {
+content: '';
+position: absolute;
+bottom: -30%; left: -10%;
+width: 400px; height: 400px;
+background: rgba(255,255,255,0.05);
+border-radius: 50%;
+animation: float 8s ease-in-out infinite reverse;
+}
+.hero-content {
+position: relative;
+z-index: 1;
+max-width: 600px;
+}
+.hero h2 {
+font-family: 'Playfair Display', serif;
+font-size: 3.5rem;
+margin-bottom: 20px;
+line-height: 1.1;
+animation: slideLeft 0.8s ease;
+}
+.hero p {
+font-size: 1.2rem;
+margin-bottom: 30px;
+opacity: 0.95;
+animation: slideLeft 0.8s ease 0.2s forwards;
+opacity: 0;
+}
+.hero .btn {
+animation: slideUp 0.8s ease 0.4s forwards;
+opacity: 0;
+}
+.hero-badge {
+display: inline-block;
+background: rgba(255,255,255,0.2);
+padding: 8px 20px;
+border-radius: 20px;
+font-size: 0.9rem;
+margin-bottom: 20px;
+animation: slideDown 0.6s ease;
+}
+
+.section-title {
+font-family: 'Playfair Display', serif;
+font-size: 2.5rem;
+color: var(--primary);
+text-align: center;
+margin-bottom: 50px;
+position: relative;
+}
+.section-title::after {
+content: '';
+display: block;
+width: 80px; height: 4px;
+background: var(--gradient);
+margin: 15px auto 0;
+border-radius: 2px;
+}
+
+.featured-products {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+margin-bottom: 60px;
+}
+.product-card {
+background: var(--white);
+border-radius: 20px;
+overflow: hidden;
+box-shadow: var(--shadow);
+transition: all 0.4s ease;
+cursor: pointer;
+position: relative;
+}
+.product-card:hover {
+transform: translateY(-10px) scale(1.02);
+box-shadow: var(--shadow-hover);
+}
+.product-card .badge {
+position: absolute;
+top: 15px; left: 15px;
+background: var(--gradient);
+color: var(--white);
+padding: 5px 15px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+z-index: 2;
+}
+.product-card img {
+width: 100%; height: 280px;
+object-fit: cover;
+transition: transform 0.4s;
+}
+.product-card:hover img { transform: scale(1.1); }
+.product-info { padding: 25px; }
+.product-info h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.3rem;
+color: var(--primary);
+margin-bottom: 8px;
+}
+.product-info p {
+color: var(--text-light);
+font-size: 0.9rem;
+margin-bottom: 15px;
+}
+.product-price {
+font-size: 1.4rem;
+font-weight: 700;
+color: var(--accent);
+}
+.product-actions {
+display: flex;
+gap: 10px;
+margin-top: 15px;
+}
+.product-actions .btn { padding: 10px 20px; font-size: 0.9rem; flex: 1; }
+
+.features-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+margin-bottom: 60px;
+}
+.feature-box {
+background: var(--white);
+padding: 40px 30px;
+border-radius: 20px;
+text-align: center;
+box-shadow: var(--shadow);
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+.feature-box::before {
+content: '';
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 4px;
+background: var(--gradient);
+transform: scaleX(0);
+transition: transform 0.3s;
+}
+.feature-box:hover::before { transform: scaleX(1); }
+.feature-box:hover { transform: translateY(-8px); }
+.feature-box i {
+font-size: 3rem;
+background: var(--gradient);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 20px;
+transition: transform 0.3s;
+}
+.feature-box:hover i { transform: scale(1.2) rotate(10deg); }
+.feature-box h3 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+margin-bottom: 10px;
+}
+
+/* AD BANNER */
+.ad-banner {
+background: var(--gradient);
+border-radius: 20px;
+padding: 30px 40px;
+margin-bottom: 50px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+color: var(--white);
+position: relative;
+overflow: hidden;
+animation: pulse 3s infinite;
+}
+.ad-banner::before {
+content: '🎉';
+position: absolute;
+font-size: 8rem;
+opacity: 0.1;
+right: -20px;
+top: -20px;
+}
+.ad-banner h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+margin-bottom: 5px;
+}
+.ad-banner p { opacity: 0.9; }
+.ad-banner .btn {
+background: var(--white);
+color: var(--accent);
+padding: 12px 30px;
+}
+.ad-banner .btn:hover {
+background: var(--primary-dark);
+color: var(--white);
+}
+
+/* GALLERY PAGE */
+.gallery-filters {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-bottom: 40px;
+flex-wrap: wrap;
+}
+.filter-btn {
+padding: 12px 30px;
+border: 2px solid var(--primary);
+background: transparent;
+color: var(--primary);
+border-radius: 25px;
+cursor: pointer;
+font-family: 'Poppins', sans-serif;
+font-weight: 500;
+transition: all 0.3s;
+}
+.filter-btn:hover, .filter-btn.active {
+background: var(--gradient);
+color: var(--white);
+border-color: transparent;
+transform: translateY(-3px);
+box-shadow: 0 5px 15px rgba(255,107,157,0.3);
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 35px;
+}
+.gallery-card {
+background: var(--white);
+border-radius: 25px;
+overflow: hidden;
+box-shadow: var(--shadow);
+transition: all 0.4s;
+position: relative;
+}
+.gallery-card:hover {
+transform: translateY(-8px);
+box-shadow: var(--shadow-hover);
+}
+.gallery-card .wishlist {
+position: absolute;
+top: 15px; right: 15px;
+width: 40px; height: 40px;
+border-radius: 50%;
+background: var(--white);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+z-index: 2;
+transition: all 0.3s;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.gallery-card .wishlist:hover {
+background: var(--accent);
+color: var(--white);
+transform: scale(1.1);
+}
+.gallery-card img {
+width: 100%; height: 320px;
+object-fit: cover;
+transition: transform 0.4s;
+}
+.gallery-card:hover img { transform: scale(1.05); }
+.gallery-card-body { padding: 30px; }
+.gallery-card-body h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.4rem;
+color: var(--primary);
+margin-bottom: 10px;
+}
+.gallery-card-body .desc {
+color: var(--text-light);
+margin-bottom: 15px;
+font-size: 0.95rem;
+}
+.gallery-card-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 15px;
+}
+.gallery-price {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--accent);
+}
+
+/* CART SIDEBAR */
+#cartSidebar {
+position: fixed;
+top: 0; right: -450px;
+width: 450px; height: 100%;
+background: var(--white);
+z-index: 9997;
+box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+transition: right 0.4s ease;
+display: flex;
+flex-direction: column;
+}
+#cartSidebar.open { right: 0; }
+.cart-header {
+padding: 25px 30px;
+background: var(--gradient);
+color: var(--white);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.cart-header h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+}
+.cart-close {
+font-size: 1.5rem;
+cursor: pointer;
+transition: transform 0.3s;
+}
+.cart-close:hover { transform: rotate(90deg); }
+.cart-items {
+flex: 1;
+overflow-y: auto;
+padding: 20px 30px;
+}
+.cart-item {
+display: flex;
+gap: 15px;
+padding: 15px 0;
+border-bottom: 1px solid #eee;
+animation: slideRight 0.3s ease;
+}
+.cart-item img {
+width: 80px; height: 80px;
+object-fit: cover;
+border-radius: 10px;
+}
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { color: var(--primary); margin-bottom: 5px; }
+.cart-item-info .price { color: var(--accent); font-weight: 600; }
+.cart-item-remove {
+color: #dc3545;
+cursor: pointer;
+transition: transform 0.3s;
+}
+.cart-item-remove:hover { transform: scale(1.2); }
+.cart-empty {
+text-align: center;
+padding: 60px 20px;
+color: var(--text-light);
+}
+.cart-empty i { font-size: 4rem; margin-bottom: 20px; color: #ddd; }
+.cart-footer {
+padding: 25px 30px;
+border-top: 2px solid #eee;
+background: var(--bg-light);
+}
+.cart-total {
+display: flex;
+justify-content: space-between;
+font-size: 1.3rem;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 20px;
+}
+.cart-footer .btn { width: 100%; }
+
+/* ORDER SUCCESS MODAL */
+#successModal {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.6);
+z-index: 9996;
+display: none;
+align-items: center;
+justify-content: center;
+}
+#successModal.active { display: flex; }
+.success-content {
+background: var(--white);
+border-radius: 30px;
+padding: 60px;
+text-align: center;
+max-width: 500px;
+animation: scaleIn 0.5s ease;
+position: relative;
+}
+.success-icon {
+width: 100px; height: 100px;
+background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 30px;
+animation: bounce 1s ease;
+}
+.success-icon i { font-size: 3rem; color: var(--white); }
+.success-content h2 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+font-size: 2rem;
+margin-bottom: 15px;
+}
+.success-content p { color: var(--text-light); margin-bottom: 30px; }
+.confetti-container {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+overflow: hidden;
+}
+.confetti {
+position: absolute;
+width: 10px; height: 10px;
+animation: confetti 3s ease forwards;
+}
+
+/* FORM CONTAINER */
+.form-container {
+max-width: 800px;
+margin: 0 auto;
+background: var(--white);
+padding: 50px;
+border-radius: 30px;
+box-shadow: var(--shadow);
+}
+.form-section { margin-bottom: 35px; }
+.form-section h3 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+margin-bottom: 20px;
+padding-bottom: 10px;
+border-bottom: 2px solid var(--secondary);
+display: inline-block;
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+}
+.order-summary {
+background: var(--bg-light);
+padding: 25px;
+border-radius: 15px;
+margin-top: 20px;
+}
+.order-summary h4 {
+color: var(--primary);
+margin-bottom: 15px;
+}
+.summary-row {
+display: flex;
+justify-content: space-between;
+padding: 10px 0;
+border-bottom: 1px dashed #ddd;
+}
+.summary-row.total {
+font-weight: 700;
+font-size: 1.2rem;
+color: var(--accent);
+border-bottom: none;
+border-top: 2px solid var(--primary);
+margin-top: 10px;
+padding-top: 15px;
+}
+
+/* ABOUT US */
+.about-hero {
+background: var(--gradient);
+border-radius: 30px;
+padding: 60px;
+text-align: center;
+color: var(--white);
+margin-bottom: 50px;
+position: relative;
+overflow: hidden;
+}
+.about-hero::before {
+content: '';
+position: absolute;
+top: -50%; left: -20%;
+width: 500px; height: 500px;
+background: rgba(255,255,255,0.1);
+border-radius: 50%;
+animation: float 7s ease-in-out infinite;
+}
+.about-hero h2 {
+font-family: 'Playfair Display', serif;
+font-size: 3rem;
+margin-bottom: 15px;
+position: relative;
+}
+.about-hero p { position: relative; font-size: 1.1rem; }
+.about-content {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 50px;
+align-items: center;
+margin-bottom: 60px;
+}
+.about-image {
+border-radius: 25px;
+overflow: hidden;
+box-shadow: var(--shadow);
+transition: transform 0.4s;
+}
+.about-image:hover { transform: scale(1.02); }
+.about-image img {
+width: 100%; height: 400px;
+object-fit: cover;
+transition: transform 0.4s;
+}
+.about-image:hover img { transform: scale(1.1); }
+.about-text h3 {
+font-family: 'Playfair Display', serif;
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 20px;
+}
+.about-text p {
+color: var(--text-light);
+margin-bottom: 20px;
+font-size: 1.05rem;
+}
+.values-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 25px;
+}
+.value-card {
+background: var(--white);
+padding: 30px;
+border-radius: 20px;
+text-align: center;
+box-shadow: var(--shadow);
+transition: all 0.3s;
+}
+.value-card:hover {
+transform: translateY(-8px);
+box-shadow: var(--shadow-hover);
+}
+.value-card i {
+font-size: 2.5rem;
+color: var(--accent);
+margin-bottom: 15px;
+transition: transform 0.3s;
+}
+.value-card:hover i { transform: scale(1.2) rotate(10deg); }
+.value-card h4 { color: var(--primary); margin-bottom: 10px; }
+
+/* CONTACT US */
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+}
+.contact-info-box, .contact-form-box {
+background: var(--white);
+padding: 40px;
+border-radius: 25px;
+box-shadow: var(--shadow);
+transition: transform 0.3s;
+}
+.contact-info-box:hover, .contact-form-box:hover { transform: translateY(-5px); }
+.contact-info-box h3, .contact-form-box h3 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+margin-bottom: 25px;
+font-size: 1.5rem;
+}
+.contact-item {
+display: flex;
+align-items: flex-start;
+gap: 15px;
+margin-bottom: 25px;
+transition: transform 0.3s;
+}
+.contact-item:hover { transform: translateX(5px); }
+.contact-item i {
+font-size: 1.3rem;
+color: var(--accent);
+margin-top: 3px;
+width: 30px;
+transition: transform 0.3s;
+}
+.contact-item:hover i { transform: scale(1.2); }
+.contact-item div strong {
+color: var(--primary);
+display: block;
+margin-bottom: 3px;
+}
+.contact-item div { color: var(--text-light); }
+.map-container {
+border-radius: 20px;
+overflow: hidden;
+box-shadow: var(--shadow);
+height: 300px;
+margin-top: 20px;
+transition: transform 0.3s;
+}
+.map-container:hover { transform: scale(1.02); }
+.map-container iframe { width: 100%; height: 100%; border: none; }
+
+/* AUTH PAGES */
+.auth-container {
+max-width: 600px;
+margin: 0 auto;
+background: var(--white);
+padding: 50px;
+border-radius: 30px;
+box-shadow: var(--shadow);
+}
+.auth-container h2 {
+font-family: 'Playfair Display', serif;
+color: var(--primary);
+text-align: center;
+margin-bottom: 30px;
+font-size: 2rem;
+}
+.radio-group {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+}
+.radio-option {
+display: flex;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+transition: transform 0.3s;
+}
+.radio-option:hover { transform: translateX(5px); }
+.radio-option input[type="radio"] {
+width: 18px; height: 18px;
+accent-color: var(--accent);
+}
+.auth-footer {
+text-align: center;
+margin-top: 25px;
+color: var(--text-light);
+}
+.auth-footer a {
+color: var(--accent);
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s;
+}
+.auth-footer a:hover { text-decoration: underline; }
+
+/* FOOTER */
+footer {
+background: var(--gradient-dark);
+color: var(--white);
+padding: 60px 0 20px;
+margin-top: 80px;
+}
+.footer-content {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 30px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+margin-bottom: 40px;
+}
+.footer-section h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.3rem;
+margin-bottom: 20px;
+color: var(--secondary);
+}
+.footer-section p, .footer-section a {
+color: rgba(255,255,255,0.8);
+text-decoration: none;
+line-height: 2;
+transition: all 0.3s;
+}
+.footer-section a:hover { color: var(--secondary); transform: translateX(5px); }
+.footer-section ul { list-style: none; }
+.footer-section ul li { margin-bottom: 10px; }
+.footer-section ul li a {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.footer-section ul li a i { color: var(--accent); width: 20px; }
+.social-links {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+}
+.social-links a {
+width: 45px; height: 45px;
+border-radius: 50%;
+background: rgba(255,255,255,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--white);
+font-size: 1.2rem;
+transition: all 0.3s;
+}
+.social-links a:hover {
+background: var(--gradient);
+transform: translateY(-5px) rotate(10deg) scale(1.1);
+}
+.footer-bottom {
+border-top: 1px solid rgba(255,255,255,0.1);
+padding-top: 20px;
+text-align: center;
+color: rgba(255,255,255,0.6);
+font-size: 0.9rem;
+}
+.footer-bottom i { color: var(--accent); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+.header-main { flex-direction: column; gap: 15px; }
+nav ul { flex-wrap: wrap; justify-content: center; }
+.hero { padding: 40px 30px; }
+.hero h2 { font-size: 2.2rem; }
+.about-content, .contact-grid, .form-row { grid-template-columns: 1fr; }
+.login-container { padding: 30px 20px; }
+#cartSidebar { width: 100%; right: -100%; }
+.ad-banner { flex-direction: column; text-align: center; gap: 20px; }
+}
+
+/* TOAST */
+.toast {
+position: fixed;
+bottom: 30px; right: 30px;
+background: var(--gradient);
+color: var(--white);
+padding: 15px 30px;
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+z-index: 9999;
+transform: translateX(400px);
+transition: transform 0.4s ease;
+font-weight: 500;
+}
+.toast.show { transform: translateX(0); }
+
+/* CART ICON */
+.cart-icon {
+position: relative;
+cursor: pointer;
+transition: transform 0.3s;
+}
+.cart-icon:hover { transform: scale(1.1); }
+.cart-count {
+position: absolute;
+top: -8px; right: -8px;
+background: var(--accent);
+color: var(--white);
+width: 22px; height: 22px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.75rem;
+font-weight: 700;
+animation: bounce 0.5s ease;
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookieBanner">
+<p><i class="fas fa-cookie-bite"></i> <strong>We value your privacy!</strong> We use cookies to enhance your browsing experience, serve personalized ads, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. <a href="#">Learn more</a></p>
+<div class="cookie-buttons">
+<button class="cookie-btn cookie-accept" onclick="acceptCookies()">
+<i class="fas fa-check"></i> Accept All
+</button>
+<button class="cookie-btn cookie-decline" onclick="declineCookies()">
+<i class="fas fa-times"></i> Don't Accept
+</button>
+</div>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay">
+<div class="login-container">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%238B4513' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='100' y='75' font-family='Georgia' font-size='22' fill='%23D4AF37' text-anchor='middle' font-weight='bold'%3EStyle%3C/text%3E%3Ctext x='100' y='115' font-family='Georgia' font-size='36' fill='%23FFFFFF' text-anchor='middle' font-weight='bold'%3ELux%C3%A9%3C/text%3E%3Ctext x='100' y='145' font-family='Arial' font-size='12' fill='%23D4AF37' text-anchor='middle'%3EBags Boutique%3C/text%3E%3Cpath d='M70 50 L130 50 L140 90 L60 90 Z' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M85 50 L85 35 Q100 25 115 35 L115 50' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3C/svg%3E" alt="Style Luxé Logo" class="login-logo" >
+<h2>Welcome to Style Luxé</h2>
+<p>Please sign in to explore our luxury collection</p>
+<form id="loginForm" onsubmit="handleLogin(event)">
+<div class="form-group">
+<label for="loginUsername"><i class="fas fa-envelope"></i> Username (Email)</label>
+<input type="email" id="loginUsername" placeholder="Enter your email" required>
+</div>
+<div class="form-group">
+<label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+<input type="password" id="loginPassword" placeholder="Enter your password" required>
+</div>
+<div class="login-options">
+<label class="remember-me">
+<input type="checkbox" id="rememberMe">
+<span>Remember me</span>
+</label>
+<a href="#" onclick="showToast('Password reset link sent to your email!')"><i class="fas fa-key"></i> Forgot Password?</a>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px;">
+<i class="fas fa-sign-in-alt"></i> Sign In
+</button>
+</form>
+<div class="auth-footer" style="margin-top:20px;">
+Don't have an account? <a href="#" onclick="showPageFromLogin('register')">Register here</a>
+</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<div class="header-top">
+<div class="header-top-content">
+<div>
+<i class="fas fa-phone"></i> 062 123 4567 | 
+<i class="fas fa-envelope"></i> info@styleluxe.co.za
+</div>
+<div>
+<a href="#" onclick="showPage('login')"><i class="fas fa-user"></i> My Account</a>
+<a href="#" onclick="showPage('order')"><i class="fas fa-shopping-bag"></i> Order Now</a>
+</div>
+</div>
+</div>
+<div class="header-main">
+<div class="logo-section">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%238B4513' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='100' y='75' font-family='Georgia' font-size='22' fill='%23D4AF37' text-anchor='middle' font-weight='bold'%3EStyle%3C/text%3E%3Ctext x='100' y='115' font-family='Georgia' font-size='36' fill='%23FFFFFF' text-anchor='middle' font-weight='bold'%3ELux%C3%A9%3C/text%3E%3Ctext x='100' y='145' font-family='Arial' font-size='12' fill='%23D4AF37' text-anchor='middle'%3EBags Boutique%3C/text%3E%3Cpath d='M70 50 L130 50 L140 90 L60 90 Z' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M85 50 L85 35 Q100 25 115 35 L115 50' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3C/svg%3E" alt="Style Luxé Logo" >
+<div class="logo-text">
+<h1>Style Luxé</h1>
+<span>Bags Boutique - Where Luxury Meets Style</span>
+</div>
+</div>
+<nav>
+<ul>
+<li><a href="#" class="active" onclick="showPage('home')" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="#" onclick="showPage('gallery')" data-page="gallery"><i class="fas fa-th-large"></i> Gallery</a></li>
+<li><a href="#" onclick="showPage('about')" data-page="about"><i class="fas fa-info-circle"></i> About Us</a></li>
+<li><a href="#" onclick="showPage('contact')" data-page="contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+<li><a href="#" onclick="showPage('register')" data-page="register"><i class="fas fa-user-plus"></i> Register</a></li>
+<li><a href="#" onclick="showPage('login')" data-page="login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search bags..." onkeypress="if(event.key==='Enter')doSearch()">
+<i class="fas fa-search" onclick="doSearch()"></i>
+</div>
+<div class="cart-icon" onclick="toggleCart()" title="Shopping Cart">
+<i class="fas fa-shopping-cart" style="color:var(--white); font-size:1.3rem;"></i>
+<span class="cart-count" id="cartCount" style="display:none;">0</span>
+</div>
+<div class="social-icons-header">
+<a href="https://facebook.com/styleluxe" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="https://instagram.com/styleluxe" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://tiktok.com/@styleluxe" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+<a href="https://twitter.com/styleluxe" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+</div>
+</div>
+</div>
+</header>
+
+<!-- SEARCH RESULTS OVERLAY -->
+<div id="searchOverlay">
+<div class="search-results-container">
+<i class="fas fa-times search-close" onclick="closeSearch()"></i>
+<h2><i class="fas fa-search"></i> Search Results</h2>
+<div class="search-grid" id="searchResults"></div>
+</div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar">
+<div class="cart-header">
+<h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+<i class="fas fa-times cart-close" onclick="toggleCart()"></i>
+</div>
+<div class="cart-items" id="cartItems">
+<div class="cart-empty">
+<i class="fas fa-shopping-bag"></i>
+<p>Your cart is empty</p>
+<p style="font-size:0.9rem;">Add some luxury bags!</p>
+</div>
+</div>
+<div class="cart-footer" id="cartFooter" style="display:none;">
+<div class="cart-total">
+<span>Total:</span>
+<span id="cartTotal">R0.00</span>
+</div>
+<button class="btn btn-primary" onclick="checkout()">
+<i class="fas fa-credit-card"></i> Proceed to Checkout
+</button>
+</div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div id="successModal">
+<div class="success-content">
+<div class="confetti-container" id="confettiContainer"></div>
+<div class="success-icon">
+<i class="fas fa-check"></i>
+</div>
+<h2>Order Received!</h2>
+<p>Thank you for shopping with Style Luxé! Your order has been placed successfully. You will receive a confirmation email shortly.</p>
+<p style="color:var(--accent); font-weight:600; margin-bottom:20px;">Order #SL-2024-001</p>
+<button class="btn btn-primary" onclick="closeSuccess()">
+<i class="fas fa-shopping-bag"></i> Continue Shopping
+</button>
+</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+<div class="hero">
+<div class="hero-content">
+<div class="hero-badge animate-bounce">
+<i class="fas fa-crown"></i> Premium Collection 2024
+</div>
+<h2>Where Luxury Meets Style</h2>
+<p>Discover our exclusive collection of premium handbags, totes, and backpacks. Crafted with the finest materials and designed for the modern South African who appreciates elegance and quality.</p>
+<a href="#" class="btn btn-primary animate-glow" onclick="showPage('gallery')" style="font-size:1.1rem; padding:16px 45px;">
+<i class="fas fa-shopping-bag"></i> Shop Now
+</a>
+</div>
+</div>
+
+<!-- AD BANNER -->
+<div class="ad-banner">
+<div>
+<h3><i class="fas fa-percentage"></i> Summer Sale!</h3>
+<p>Get 20% OFF on all totes and backpacks. Limited time offer!</p>
+</div>
+<button class="btn" onclick="showPage('gallery')">
+<i class="fas fa-tag"></i> Shop Sale
+</button>
+</div>
+
+<h2 class="section-title">Featured Collection</h2>
+<div class="featured-products">
+<div class="product-card animate-slide-up delay-1" onclick="addToCart('Luxury Bag A', 1500, 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg')">
+<span class="badge">BESTSELLER</span>
+<img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg" alt="Luxury Bag A">
+<div class="product-info">
+<h3>Luxury Bag A</h3>
+<p>Premium leather handbag with gold hardware</p>
+<div class="product-price">R1,500.00</div>
+<div class="product-actions">
+<button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('Luxury Bag A', 1500, 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+<button class="btn btn-secondary" onclick="event.stopPropagation(); showPage('gallery')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+</div>
+<div class="product-card animate-slide-up delay-2" onclick="addToCart('Elegent Bag B', 1200, 'https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg')">
+<span class="badge" style="background:linear-gradient(135deg, #28a745 0%, #20c997 100%);">NEW</span>
+<img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg" alt="Elegent Bag B">
+<div class="product-info">
+<h3>Elegent Bag B</h3>
+<p>Stylish tote with modern minimalist design</p>
+<div class="product-price">R1,200.00</div>
+<div class="product-actions">
+<button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('Elegent Bag B', 1200, 'https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+<button class="btn btn-secondary" onclick="event.stopPropagation(); showPage('gallery')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+</div>
+<div class="product-card animate-slide-up delay-3" onclick="addToCart('Classic Tote 1', 800, 'https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg')">
+<span class="badge" style="background:linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);">SALE</span>
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg" alt="Classic Tote 1">
+<div class="product-info">
+<h3>Classic Tote 1</h3>
+<p>Simple yet durable everyday essential</p>
+<div class="product-price">R800.00</div>
+<div class="product-actions">
+<button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('Classic Tote 1', 800, 'https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+<button class="btn btn-secondary" onclick="event.stopPropagation(); showPage('gallery')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">Why Choose Style Luxé?</h2>
+<div class="features-grid">
+<div class="feature-box animate-slide-up delay-1">
+<i class="fas fa-gem"></i>
+<h3>Premium Quality</h3>
+<p>Only the finest leather and materials sourced from top suppliers like Leather Co and Elite Bags.</p>
+</div>
+<div class="feature-box animate-slide-up delay-2">
+<i class="fas fa-truck"></i>
+<h3>SA Delivery</h3>
+<p>Fast and reliable delivery across all provinces in South Africa. Free shipping on orders over R2,000.</p>
+</div>
+<div class="feature-box animate-slide-up delay-3">
+<i class="fas fa-shield-alt"></i>
+<h3>Secure Payment</h3>
+<p>Your transactions are protected with bank-grade encryption. Pay with card, EFT, or instant EFT.</p>
+</div>
+<div class="feature-box animate-slide-up delay-4">
+<i class="fas fa-star"></i>
+<h3>Exclusive Designs</h3>
+<p>Limited edition collections you won't find anywhere else. Be unique, be Luxé.</p>
+</div>
+</div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery" class="page">
+<h2 class="section-title">Our Collection</h2>
+<div class="gallery-filters">
+<button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+<button class="filter-btn" onclick="filterGallery('handbag', this)">Handbags</button>
+<button class="filter-btn" onclick="filterGallery('tote', this)">Totes</button>
+<button class="filter-btn" onclick="filterGallery('backpack', this)">Backpacks</button>
+</div>
+<div class="gallery-grid">
+<div class="gallery-card" data-category="handbag">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg" alt="Luxury Bag A">
+<div class="gallery-card-body">
+<h3>Luxury Bag A</h3>
+<p class="desc">Premium leather handbag with gold hardware and soft suede interior. Perfect for evening events and professional settings.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R1,500.00</span>
+<button class="btn btn-primary" onclick="addToCart('Luxury Bag A', 1500, 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+<div class="gallery-card" data-category="handbag">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg" alt="Elegent Bag B">
+<div class="gallery-card-body">
+<h3>Elegent Bag B</h3>
+<p class="desc">Stylish tote with modern minimalist design. Features multiple compartments and adjustable shoulder strap.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R1,200.00</span>
+<button class="btn btn-primary" onclick="addToCart('Elegent Bag B', 1200, 'https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+<div class="gallery-card" data-category="tote">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg" alt="Classic Tote 1">
+<div class="gallery-card-body">
+<h3>Classic Tote 1</h3>
+<p class="desc">Simple yet durable everyday essential. Spacious interior with laptop compartment and water-resistant lining.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R800.00</span>
+<button class="btn btn-primary" onclick="addToCart('Classic Tote 1', 800, 'https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+<div class="gallery-card" data-category="tote">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/vonbaer.com/d1e6b56b3d6774673a0e754893e093d094d81500.jpg" alt="Premium Tote 2">
+<div class="gallery-card-body">
+<h3>Premium Tote 2</h3>
+<p class="desc">Water-resistant premium tote with 16-inch laptop compartment. Ideal for work, travel, and daily use.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R1,000.00</span>
+<button class="btn btn-primary" onclick="addToCart('Premium Tote 2', 1000, 'https://kimi-web-img.moonshot.cn/img/vonbaer.com/d1e6b56b3d6774673a0e754893e093d094d81500.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+<div class="gallery-card" data-category="backpack">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/18ca1aabf46ca07f33b5059e8cbbf9b77d299e95.jpg" alt="Designer Backpack 1">
+<div class="gallery-card-body">
+<h3>Designer Backpack 1</h3>
+<p class="desc">Luxury backpack for professionals. Full-grain leather with padded laptop sleeve and anti-theft pocket.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R1,800.00</span>
+<button class="btn btn-primary" onclick="addToCart('Designer Backpack 1', 1800, 'https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/18ca1aabf46ca07f33b5059e8cbbf9b77d299e95.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+<div class="gallery-card" data-category="backpack">
+<div class="wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/a2721efb167fe377a124888dac927bbf8fbad404.jpg" alt="Exclusive Backpack 2">
+<div class="gallery-card-body">
+<h3>Exclusive Backpack 2</h3>
+<p class="desc">Limited edition premium materials. Hand-stitched details with exclusive gold-plated hardware. Only 50 pieces available.</p>
+<div class="gallery-card-footer">
+<span class="gallery-price">R2,500.00</span>
+<button class="btn btn-primary" onclick="addToCart('Exclusive Backpack 2', 2500, 'https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/a2721efb167fe377a124888dac927bbf8fbad404.jpg'); showToast('Added to cart!')">
+<i class="fas fa-cart-plus"></i> Add to Cart
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ORDER FORM PAGE -->
+<div id="order" class="page">
+<h2 class="section-title">Place Your Order</h2>
+<div class="form-container">
+<form onsubmit="handleOrder(event)">
+<div class="form-section">
+<h3><i class="fas fa-shopping-bag"></i> Order Details</h3>
+<div class="form-row">
+<div class="form-group">
+<label>Select Product</label>
+<select id="orderProduct" onchange="updateOrderSummary()">
+<option value="1500">Luxury Bag A - R1,500.00</option>
+<option value="1200">Elegent Bag B - R1,200.00</option>
+<option value="800">Classic Tote 1 - R800.00</option>
+<option value="1000">Premium Tote 2 - R1,000.00</option>
+<option value="1800">Designer Backpack 1 - R1,800.00</option>
+<option value="2500">Exclusive Backpack 2 - R2,500.00</option>
+</select>
+</div>
+<div class="form-group">
+<label>Quantity</label>
+<select id="orderQuantity" onchange="updateOrderSummary()">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+</div>
+</div>
+<div class="form-section">
+<h3><i class="fas fa-truck"></i> Delivery Address</h3>
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name" required>
+</div>
+<div class="form-group">
+<label>Street Address</label>
+<input type="text" placeholder="123 Main Street" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>City</label>
+<input type="text" placeholder="Johannesburg" required>
+</div>
+<div class="form-group">
+<label>Province</label>
+<select required>
+<option>Gauteng</option>
+<option>Western Cape</option>
+<option>KwaZulu-Natal</option>
+<option>Eastern Cape</option>
+<option>Free State</option>
+<option>Mpumalanga</option>
+<option>Limpopo</option>
+<option>North West</option>
+<option>Northern Cape</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label>Postal Code</label>
+<input type="text" placeholder="2000" required>
+</div>
+</div>
+<div class="form-section">
+<h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+<div class="form-group">
+<label>Card Number</label>
+<input type="text" placeholder="0000-0000-0000-0000" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Expiry Date</label>
+<input type="text" placeholder="MM/YY" required>
+</div>
+<div class="form-group">
+<label>CVV</label>
+<input type="text" placeholder="123" required>
+</div>
+</div>
+<div class="form-group">
+<label>Cardholder Name</label>
+<input type="text" placeholder="Name on card" required>
+</div>
+</div>
+<div class="order-summary">
+<h4><i class="fas fa-receipt"></i> Order Summary</h4>
+<div class="summary-row">
+<span>Subtotal:</span>
+<span id="subtotal">R1,500.00</span>
+</div>
+<div class="summary-row">
+<span>Shipping:</span>
+<span>R0.00 (Free)</span>
+</div>
+<div class="summary-row total">
+<span>Total:</span>
+<span id="total">R1,500.00</span>
+</div>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%; margin-top:30px; padding:16px;">
+<i class="fas fa-check-circle"></i> Submit Order
+</button>
+</form>
+</div>
+</div>
+
+<!-- ABOUT US PAGE -->
+<div id="about" class="page">
+<div class="about-hero">
+<h2>About Style Luxé</h2>
+<p>Where passion for fashion meets uncompromising quality</p>
+</div>
+<div class="about-content">
+<div class="about-image">
+<img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/8b2f97b53a56b0874408d1350630c1c7ca7f6ad4.jpg" alt="Style Luxé Boutique">
+</div>
+<div class="about-text">
+<h3>Our Story</h3>
+<p>Founded in <strong>March 2024</strong>, Style Luxé Bags Boutique was born from a passion for bringing world-class luxury handbags to South Africa. What started as a small online store has quickly grown into a trusted destination for fashion-forward individuals who refuse to compromise on quality.</p>
+<p>We partner with the finest suppliers including <strong>Leather Co, Fashion Ltd, Bag Masters, Style Inc, Trendsetters, and Elite Bags</strong> to curate a collection that speaks to elegance, durability, and timeless style.</p>
+<p>Every bag in our collection is carefully selected to ensure it meets our rigorous standards of craftsmanship and design excellence.</p>
+</div>
+</div>
+<div class="about-content" style="direction: rtl;">
+<div class="about-text" style="direction: ltr;">
+<h3>Our Mission & Vision</h3>
+<p><strong style="color:var(--accent);">Mission:</strong> To provide South Africans with premium, stylish bags that combine luxury with everyday functionality. We believe everyone deserves to carry a piece of luxury.</p>
+<p><strong style="color:var(--accent);">Vision:</strong> To become the leading online destination for quality handbags and backpacks in South Africa, recognized for our curated collections and exceptional customer experience.</p>
+<p>Our commitment extends beyond selling bags — we aim to build a community of style enthusiasts who appreciate the art of fine craftsmanship.</p>
+</div>
+<div class="about-image" style="direction: ltr;">
+<img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/7e1ab56d0927e462a87537dd218516286102a006.jpg" alt="Luxury Bags Collection">
+</div>
+</div>
+<h2 class="section-title">Our Core Values</h2>
+<div class="values-grid">
+<div class="value-card">
+<i class="fas fa-gem"></i>
+<h4>Quality</h4>
+<p>Only premium materials and expert craftsmanship make it into our collection.</p>
+</div>
+<div class="value-card">
+<i class="fas fa-palette"></i>
+<h4>Style</h4>
+<p>Trend-setting designs that turn heads and spark conversations.</p>
+</div>
+<div class="value-card">
+<i class="fas fa-handshake"></i>
+<h4>Trust</h4>
+<p>Transparent pricing, honest descriptions, and reliable service.</p>
+</div>
+<div class="value-card">
+<i class="fas fa-heart"></i>
+<h4>Service</h4>
+<p>Dedicated support team committed to your satisfaction.</p>
+</div>
+</div>
+</div>
+
+<!-- CONTACT US PAGE -->
+<div id="contact" class="page">
+<h2 class="section-title">Get In Touch</h2>
+<div class="contact-grid">
+<div class="contact-info-box">
+<h3><i class="fas fa-address-book"></i> Contact Information</h3>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<div>
+<strong>Address</strong>
+123 Main Street, Sandton<br>
+Johannesburg, 2196<br>
+South Africa
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone"></i>
+<div>
+<strong>Phone</strong>
+Cell: 062 123 4567<br>
+Tel: 011 234 5678
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<div>
+<strong>Email</strong>
+info@styleluxe.co.za<br>
+support@styleluxe.co.za
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-globe"></i>
+<div>
+<strong>Website</strong>
+www.styleluxe.co.za
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-clock"></i>
+<div>
+<strong>Business Hours</strong>
+Mon - Fri: 08:00 - 17:00<br>
+Sat: 09:00 - 14:00<br>
+Sun: Closed
+</div>
+</div>
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114584.73246273745!2d28.0400248!3d-26.1715045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c68f0406a51%3A0x238ac9d9b1d64841!2sSandton%2C%20Johannesburg!5e0!3m2!1sen!2sza!4v1700000000000!5m2!1sen!2sza" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+<div class="contact-form-box">
+<h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+<form onsubmit="handleContact(event)">
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" placeholder="Enter your name" required>
+</div>
+<div class="form-group">
+<label>Your Email</label>
+<input type="email" placeholder="Enter your email" required>
+</div>
+<div class="form-group">
+<label>Subject</label>
+<input type="text" placeholder="What is this about?" required>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea placeholder="Type your message here..." required></textarea>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%;">
+<i class="fas fa-paper-plane"></i> Send Message
+</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div id="register" class="page">
+<div class="auth-container">
+<h2><i class="fas fa-user-plus"></i> Create Your Account</h2>
+<form onsubmit="handleRegister(event)">
+<div class="form-section">
+<h3>Personal Details</h3>
+<div class="form-row">
+<div class="form-group">
+<label>First Name</label>
+<input type="text" placeholder="Enter first name" required>
+</div>
+<div class="form-group">
+<label>Surname</label>
+<input type="text" placeholder="Enter surname" required>
+</div>
+</div>
+</div>
+<div class="form-section">
+<h3>Account Details</h3>
+<div class="form-group">
+<label>Email (Username)</label>
+<input type="email" placeholder="Enter email address" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Password</label>
+<input type="password" placeholder="Create password" required>
+</div>
+<div class="form-group">
+<label>Confirm Password</label>
+<input type="password" placeholder="Confirm password" required>
+</div>
+</div>
+</div>
+<div class="form-section">
+<h3>Profile</h3>
+<div class="form-group">
+<label>Gender</label>
+<div class="radio-group">
+<label class="radio-option">
+<input type="radio" name="gender" value="male">
+<span>Male</span>
+</label>
+<label class="radio-option">
+<input type="radio" name="gender" value="female">
+<span>Female</span>
+</label>
+<label class="radio-option">
+<input type="radio" name="gender" value="prefer-not">
+<span>Prefer not to say</span>
+</label>
+</div>
+</div>
+</div>
+<div class="form-section">
+<h3>Contact Information</h3>
+<div class="form-row">
+<div class="form-group">
+<label>Cell Phone</label>
+<input type="tel" placeholder="062 123 4567" required>
+</div>
+<div class="form-group">
+<label>Telephone</label>
+<input type="tel" placeholder="011 234 5678">
+</div>
+</div>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+<i class="fas fa-user-check"></i> Register
+</button>
+</form>
+<div class="auth-footer">
+Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+</div>
+</div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page">
+<div class="auth-container">
+<h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+<form onsubmit="handleLoginPage(event)">
+<div class="form-group">
+<label>Username (Email)</label>
+<input type="email" placeholder="Enter your email" required>
+</div>
+<div class="form-group">
+<label>Password</label>
+<input type="password" placeholder="Enter your password" required>
+</div>
+<div class="login-options" style="margin-bottom:25px;">
+<label class="remember-me">
+<input type="checkbox">
+<span>Remember me</span>
+</label>
+<a href="#" onclick="showToast('Password reset link sent!')">Forgot Password?</a>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+<i class="fas fa-sign-in-alt"></i> Login
+</button>
+</form>
+<div class="auth-footer">
+Don't have an account? <a href="#" onclick="showPage('register')">Register here</a>
+</div>
+</div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-content">
+<div class="footer-section">
+<h3><i class="fas fa-info-circle"></i> About Style Luxé</h3>
+<p>Style Luxé Bags Boutique was established in <strong>March 2024</strong> with a vision to bring luxury and style to every South African. We specialize in premium handbags, totes, and backpacks sourced from the world's finest suppliers.</p>
+<p style="margin-top:15px;"><strong>Registration:</strong> 2024/123456/07</p>
+<p><strong>VAT Number:</strong> 4560123456</p>
+<div class="social-links">
+<a href="https://facebook.com/styleluxe" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="https://instagram.com/styleluxe" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://tiktok.com/@styleluxe" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+<a href="https://twitter.com/styleluxe" target="_blank" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+<a href="https://youtube.com/styleluxe" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+<a href="https://pinterest.com/styleluxe" target="_blank" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+</div>
+</div>
+<div class="footer-section">
+<h3><i class="fas fa-link"></i> Quick Links</h3>
+<ul>
+<li><a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="#" onclick="showPage('gallery')"><i class="fas fa-th-large"></i> Gallery</a></li>
+<li><a href="#" onclick="showPage('about')"><i class="fas fa-info-circle"></i> About Us</a></li>
+<li><a href="#" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Contact Us</a></li>
+<li><a href="#" onclick="showPage('order')"><i class="fas fa-shopping-bag"></i> Order Now</a></li>
+<li><a href="#" onclick="showPage('register')"><i class="fas fa-user-plus"></i> Register</a></li>
+<li><a href="#" onclick="showPage('login')"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h3><i class="fas fa-address-card"></i> Contact Us</h3>
+<p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Sandton<br>Johannesburg, 2196, South Africa</p>
+<p><i class="fas fa-phone"></i> Cell: 062 123 4567</p>
+<p><i class="fas fa-phone-alt"></i> Tel: 011 234 5678</p>
+<p><i class="fas fa-envelope"></i> info@styleluxe.co.za</p>
+<p><i class="fas fa-envelope"></i> support@styleluxe.co.za</p>
+<p><i class="fas fa-globe"></i> www.styleluxe.co.za</p>
+</div>
+<div class="footer-section">
+<h3><i class="fas fa-clock"></i> Business Hours</h3>
+<p><strong>Monday - Friday:</strong><br>08:00 - 17:00</p>
+<p style="margin-top:10px;"><strong>Saturday:</strong><br>09:00 - 14:00</p>
+<p style="margin-top:10px;"><strong>Sunday & Public Holidays:</strong><br>Closed</p>
+<p style="margin-top:20px; color:var(--secondary);"><i class="fas fa-shipping-fast"></i> Free delivery on orders over R2,000!</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p><i class="fas fa-copyright"></i> 2024 Style Luxé Bags Boutique. All rights reserved. | Where Luxury Meets Style</p>
+<p style="margin-top:5px; font-size:0.8rem;">Designed with <i class="fas fa-heart" style="color:var(--accent);"></i> in Johannesburg, South Africa</p>
+</div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ========== GLOBAL STATE ==========
+let cart = [];
+let isLoggedIn = false;
+
+// ========== COOKIE FUNCTIONS ==========
+function acceptCookies() {
+document.getElementById('cookieBanner').classList.add('hidden');
+showToast('Cookies accepted! Enjoy your shopping experience.');
+}
+
+function declineCookies() {
+document.getElementById('cookieBanner').classList.add('hidden');
+showToast('Cookies declined. Some features may be limited.');
+}
+
+// ========== PAGE NAVIGATION ==========
+function showPage(pageId) {
+if (!isLoggedIn && pageId !== 'login' && pageId !== 'register') {
+showToast('Please login first to access this page!');
+showPage('login');
+return;
+}
+document.querySelectorAll('.page').forEach(page => {
+page.classList.remove('active');
+});
+document.getElementById(pageId).classList.add('active');
+document.querySelectorAll('nav ul li a').forEach(link => {
+link.classList.remove('active');
+if(link.getAttribute('data-page') === pageId) {
+link.classList.add('active');
+}
+});
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showPageFromLogin(pageId) {
+document.getElementById('loginOverlay').classList.add('hidden');
+showPage(pageId);
+}
+
+// ========== LOGIN OVERLAY ==========
+function handleLogin(e) {
+e.preventDefault();
+const username = document.getElementById('loginUsername').value;
+const password = document.getElementById('loginPassword').value;
+if(username && password) {
+isLoggedIn = true;
+document.getElementById('loginOverlay').classList.add('hidden');
+showToast('Welcome back! You are now signed in.');
+showPage('home');
+}
+}
+
+function handleLoginPage(e) {
+e.preventDefault();
+isLoggedIn = true;
+showToast('Login successful! Redirecting...');
+setTimeout(() => showPage('home'), 1500);
+}
+
+// ========== REGISTER ==========
+function handleRegister(e) {
+e.preventDefault();
+isLoggedIn = true;
+showToast('Account created successfully! Welcome to Style Luxé.');
+setTimeout(() => showPage('home'), 2000);
+}
+
+// ========== ORDER ==========
+function handleOrder(e) {
+e.preventDefault();
+showSuccessModal();
+}
+
+function updateOrderSummary() {
+const productPrice = parseInt(document.getElementById('orderProduct').value);
+const quantity = parseInt(document.getElementById('orderQuantity').value);
+const total = productPrice * quantity;
+document.getElementById('subtotal').textContent = 'R' + total.toLocaleString('en-ZA', {minimumFractionDigits: 2});
+document.getElementById('total').textContent = 'R' + total.toLocaleString('en-ZA', {minimumFractionDigits: 2});
+}
+
+// ========== CONTACT ==========
+function handleContact(e) {
+e.preventDefault();
+showToast('Message sent successfully! We will get back to you soon.');
+}
+
+// ========== GALLERY FILTER ==========
+function filterGallery(category, btn) {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.gallery-card').forEach(card => {
+if(category === 'all' || card.getAttribute('data-category') === category) {
+card.style.display = 'block';
+} else {
+card.style.display = 'none';
+}
+});
+}
+
+// ========== SEARCH ==========
+function doSearch() {
+const query = document.getElementById('searchInput').value.toLowerCase();
+if (!query) {
+showToast('Please enter a search term!');
+return;
+}
+
+const products = [
+{ name: 'Luxury Bag A', price: 1500, image: 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/e3936591133ac968e626f2f3693179169ed007d9.jpg', category: 'handbag' },
+{ name: 'Elegent Bag B', price: 1200, image: 'https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d9b957bf65540e05d15f89ff0134ff880a7bf932.jpg', category: 'handbag' },
+{ name: 'Classic Tote 1', price: 800, image: 'https://kimi-web-img.moonshot.cn/img/cdn.salla.sa/767ab98bc98b1db512072d65af709f7dd10b2e89.jpg', category: 'tote' },
+{ name: 'Premium Tote 2', price: 1000, image: 'https://kimi-web-img.moonshot.cn/img/vonbaer.com/d1e6b56b3d6774673a0e754893e093d094d81500.jpg', category: 'tote' },
+{ name: 'Designer Backpack 1', price: 1800, image: 'https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/18ca1aabf46ca07f33b5059e8cbbf9b77d299e95.jpg', category: 'backpack' },
+{ name: 'Exclusive Backpack 2', price: 2500, image: 'https://kimi-web-img.moonshot.cn/img/cdn.glara.eu/a2721efb167fe377a124888dac927bbf8fbad404.jpg', category: 'backpack' }
+];
+
+const results = products.filter(p => p.name.toLowerCase().includes(query) || p.category.includes(query));
+const container = document.getElementById('searchResults');
+container.innerHTML = '';
+
+if (results.length === 0) {
+container.innerHTML = '<p style="text-align:center; color:var(--text-light); font-size:1.2rem;"><i class="fas fa-search" style="font-size:3rem; margin-bottom:15px; display:block;"></i>No bags found matching "' + query + '". Try searching for "bag", "tote", or "backpack".</p>';
+} else {
+results.forEach(product => {
+container.innerHTML += `
+<div class="search-card" onclick="addToCart('${product.name}', ${product.price}, '${product.image}'); closeSearch(); showToast('Added to cart!')">
+<img src="${product.image}" alt="${product.name}">
+<h4>${product.name}</h4>
+<p style="color:var(--text-light); font-size:0.9rem; text-transform:capitalize;">${product.category}</p>
+<p class="price">R${product.price.toLocaleString('en-ZA', {minimumFractionDigits: 2})}</p>
+</div>
+`;
+});
+}
+
+document.getElementById('searchOverlay').classList.add('active');
+}
+
+function closeSearch() {
+document.getElementById('searchOverlay').classList.remove('active');
+}
+
+// ========== CART ==========
+function addToCart(name, price, image) {
+const existing = cart.find(item => item.name === name);
+if (existing) {
+existing.quantity++;
+} else {
+cart.push({ name, price, image, quantity: 1 });
+}
+updateCartUI();
+}
+
+function removeFromCart(index) {
+cart.splice(index, 1);
+updateCartUI();
+}
+
+function updateCartUI() {
+const cartItems = document.getElementById('cartItems');
+const cartCount = document.getElementById('cartCount');
+const cartFooter = document.getElementById('cartFooter');
+const cartTotal = document.getElementById('cartTotal');
+
+if (cart.length === 0) {
+cartItems.innerHTML = `
+<div class="cart-empty">
+<i class="fas fa-shopping-bag"></i>
+<p>Your cart is empty</p>
+<p style="font-size:0.9rem;">Add some luxury bags!</p>
+</div>
+`;
+cartCount.style.display = 'none';
+cartFooter.style.display = 'none';
+} else {
+let html = '';
+let total = 0;
+cart.forEach((item, index) => {
+const itemTotal = item.price * item.quantity;
+total += itemTotal;
+html += `
+<div class="cart-item">
+<img src="${item.image}" alt="${item.name}">
+<div class="cart-item-info">
+<h4>${item.name}</h4>
+<p class="price">R${itemTotal.toLocaleString('en-ZA', {minimumFractionDigits: 2})}</p>
+<p style="font-size:0.85rem; color:var(--text-light);">Qty: ${item.quantity}</p>
+</div>
+<i class="fas fa-trash cart-item-remove" onclick="removeFromCart(${index})"></i>
+</div>
+`;
+});
+cartItems.innerHTML = html;
+cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+cartCount.style.display = 'flex';
+cartFooter.style.display = 'block';
+cartTotal.textContent = 'R' + total.toLocaleString('en-ZA', {minimumFractionDigits: 2});
+}
+}
+
+function toggleCart() {
+document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+function checkout() {
+if (cart.length === 0) {
+showToast('Your cart is empty!');
+return;
+}
+showPage('order');
+toggleCart();
+}
+
+// ========== SUCCESS MODAL ==========
+function showSuccessModal() {
+const modal = document.getElementById('successModal');
+const confettiContainer = document.getElementById('confettiContainer');
+confettiContainer.innerHTML = '';
+const colors = ['#FF6B9D', '#FF8E53', '#FFD93D', '#D4AF37', '#8B4513'];
+for (let i = 0; i < 50; i++) {
+const confetti = document.createElement('div');
+confetti.className = 'confetti';
+confetti.style.left = Math.random() * 100 + '%';
+confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+confetti.style.animationDelay = Math.random() * 2 + 's';
+confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+confettiContainer.appendChild(confetti);
+}
+modal.classList.add('active');
+cart = [];
+updateCartUI();
+}
+
+function closeSuccess() {
+document.getElementById('successModal').classList.remove('active');
+showPage('home');
+}
+
+// ========== WISHLIST ==========
+function toggleWishlist(btn) {
+const icon = btn.querySelector('i');
+if (icon.classList.contains('far')) {
+icon.classList.remove('far');
+icon.classList.add('fas');
+btn.style.background = 'var(--accent)';
+btn.style.color = 'var(--white)';
+showToast('Added to wishlist!');
+} else {
+icon.classList.remove('fas');
+icon.classList.add('far');
+btn.style.background = 'var(--white)';
+btn.style.color = 'var(--text)';
+showToast('Removed from wishlist');
+}
+}
+
+// ========== TOAST ==========
+function showToast(message) {
+const toast = document.getElementById('toast');
+toast.textContent = message;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
